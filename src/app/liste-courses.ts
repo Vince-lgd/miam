@@ -1,62 +1,59 @@
-import { Service, signal, computed, effect } from '@angular/core';
+import { Service, inject, signal, computed } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
 import { Article } from './article';
 
-
-const CLE_STOCKAGE = 'miam-liste';
+const API = 'http://localhost:8080/articles';
 
 @Service()
 export class ListeCourses {
-    private readonly _items = signal<Article[]>(this.charger());
-    readonly items = this._items.asReadonly();
+  private readonly http = inject(HttpClient);
 
-    readonly aAcheter = computed(() => this._items().filter((a) => !a.achete));
-    readonly dansLePanier = computed(() => this._items().filter((a) => a.achete));
+  private readonly _items = signal<Article[]>([]);
+  readonly items = this._items.asReadonly();
 
-    constructor() {
-        effect(() => {
-            localStorage.setItem(CLE_STOCKAGE, JSON.stringify(this._items()));
-        });
-    }
-    
-    ajouter(nom: string) {
-        const nomPropre = nom.trim();
-        if (!nomPropre) return;
-        const nouvelArticle: Article = {
-            id: crypto.randomUUID(),
-            nom: nomPropre,
-            achete: false,
-            quantite: 1,
-        };
-        this._items.update((liste) => [...liste, nouvelArticle]);
-    }
+  readonly aAcheter = computed(() => this._items().filter((a) => !a.achete));
+  readonly dansLePanier = computed(() => this._items().filter((a) => a.achete));
 
-    changerQuantite(id: string, quantite: number) {
-        if (quantite < 1) return;
-        this._items.update((liste) =>
-            liste.map((a) => (a.id === id ? { ...a, quantite } : a))
-        );
-    }
+  constructor() {
+    this.http.get<Article[]>(API).subscribe((articles) => this._items.set(articles));
+  }
 
-    basculer(id: string) {
-        this._items.update((liste) =>
-            liste.map((a) => (a.id === id ? { ...a, achete: !a.achete } : a))
-        );
-    }
+  ajouter(nom: string) {
+    const nomPropre = nom.trim();
+    if (!nomPropre) return;
+    this.http
+      .post<Article>(API, { nom: nomPropre })
+      .subscribe((cree) => this._items.update((liste) => [...liste, cree]));
+  }
 
-    supprimer(id: string) {
-        this._items.update((liste) => liste.filter((a) => a.id !== id));
-    }
+  changerQuantite(id: string, quantite: number) {
+    if (quantite < 1) return;
+    const article = this._items().find((a) => a.id === id);
+    if (!article) return;
+    this.enregistrer({ ...article, quantite });
+  }
 
-    viderPanier() {
-        this._items.update((liste) => liste.filter((a) => !a.achete));
-    }
+  basculer(id: string) {
+    const article = this._items().find((a) => a.id === id);
+    if (!article) return;
+    this.enregistrer({ ...article, achete: !article.achete });
+  }
 
-    private charger(): Article[] {
-        try {
-            const donnees = localStorage.getItem(CLE_STOCKAGE);
-            return donnees ? JSON.parse(donnees) : [];
-        } catch {
-            return [];
-        }
-    }
+  supprimer(id: string) {
+    this.http
+      .delete<void>(`${API}/${id}`)
+      .subscribe(() => this._items.update((liste) => liste.filter((a) => a.id !== id)));
+  }
+
+  viderPanier() {
+    this.dansLePanier().forEach((a) => this.supprimer(a.id));
+  }
+
+  private enregistrer(article: Article) {
+    this.http
+      .put<Article>(`${API}/${article.id}`, article)
+      .subscribe((maj) =>
+        this._items.update((liste) => liste.map((a) => (a.id === maj.id ? maj : a)))
+      );
+  }
 }

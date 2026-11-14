@@ -1,8 +1,9 @@
+export type Categorie = 'ALIMENTATION' | 'ENTRETIEN' | 'HYGIENE' | 'AUTRE';
+
 export interface Article {
   id: string;
   nom: string;
   achete: boolean;
-  description?: string;
-  prix?: number;
   quantite: number;
+  categorie: Categorie;
 }
