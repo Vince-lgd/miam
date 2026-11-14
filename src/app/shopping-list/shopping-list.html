@@ -6,8 +6,17 @@
 </header>
 
 <div class="ajout">
-    <input #champ placeholder="Ajouter un article" (keyup.enter)="liste.ajouter(champ.value); champ.value = ''" />
-    <button (click)="liste.ajouter(champ.value); champ.value = ''">Ajouter</button>
+  <input
+    #champ
+    placeholder="Ajouter un article"
+    (keyup.enter)="ajouter(champ.value, categorie.value); champ.value = ''"
+  />
+  <select #categorie aria-label="Catégorie">
+    @for (c of categories; track c.valeur) {
+      <option [value]="c.valeur">{{ c.libelle }}</option>
+    }
+  </select>
+  <button (click)="ajouter(champ.value, categorie.value); champ.value = ''">Ajouter</button>
 </div>
 
 @if (liste.items().length === 0) {

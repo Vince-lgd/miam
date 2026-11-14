@@ -54,6 +54,15 @@ h1 {
   cursor: pointer;
 }
 
+.ajout select {
+  padding: 0.75rem 0.5rem;
+  font: inherit;
+  color: inherit;
+  background: #fff;
+  border: 2px solid var(--encre);
+  border-radius: 0.5rem;
+}
+
 .liste {
   margin: 0;
   padding: 0;

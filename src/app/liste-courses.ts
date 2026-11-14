@@ -1,6 +1,6 @@
 import { Service, inject, signal, computed } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Article } from './article';
+import { Article, Categorie } from './article';
 
 const API = 'http://localhost:8080/articles';
 
@@ -18,11 +18,11 @@ export class ListeCourses {
     this.http.get<Article[]>(API).subscribe((articles) => this._items.set(articles));
   }
 
-  ajouter(nom: string) {
+  ajouter(nom: string, categorie: Categorie = 'AUTRE') {
     const nomPropre = nom.trim();
     if (!nomPropre) return;
     this.http
-      .post<Article>(API, { nom: nomPropre })
+      .post<Article>(API, { nom: nomPropre, categorie })
       .subscribe((cree) => this._items.update((liste) => [...liste, cree]));
   }
 
