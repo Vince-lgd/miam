@@ -22,14 +22,21 @@
 @if (liste.items().length === 0) {
 <p class="vide">Rien sur la liste pour l'instant. Ajoutez votre premier article.</p>
 } @else {
-<ul class="liste">
-    @for (item of liste.aAcheter(); track item.id) {
-    <li>
-        <app-shopping-item [article]="item" (basculement)="liste.basculer($event)" (suppression)="liste.supprimer($event)"
-            (changementQuantite)="liste.changerQuantite(item.id, $event)" />
-    </li>
+@for (groupe of groupes(); track groupe.valeur) {
+  <h2 class="categorie">{{ groupe.libelle }}</h2>
+  <ul class="liste">
+    @for (item of groupe.articles; track item.id) {
+      <li>
+        <app-shopping-item
+          [article]="item"
+          (basculement)="liste.basculer($event)"
+          (suppression)="liste.supprimer($event)"
+          (changementQuantite)="liste.changerQuantite(item.id, $event)"
+        />
+      </li>
     }
-</ul>
+  </ul>
+}
 
 @if (liste.dansLePanier().length > 0) {
 <div class="panier-entete">

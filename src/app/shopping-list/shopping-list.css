@@ -102,3 +102,10 @@ h1 {
   border: 0;
   cursor: pointer;
 }
+
+.categorie {
+  margin: 1.5rem 0 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--feuille);
+}
