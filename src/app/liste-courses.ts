@@ -1,7 +1,7 @@
 import { Service, inject, signal, computed, effect, DestroyRef } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
-import { finalize } from 'rxjs';
+import { finalize, forkJoin } from 'rxjs';
 import { Article, Categorie } from './article';
 import { Authentification } from './authentification';
 import { Notifications } from './notifications';
@@ -94,14 +94,39 @@ export class ListeCourses {
   }
 
   supprimer(id: string) {
-    this.http.delete<void>(`${API}/${id}`).subscribe({
-      next: () => this._items.update((liste) => liste.filter((a) => a.id !== id)),
-      error: (e) => this.signaler("L'article n'a pas été supprimé.", e),
-    });
-  }
+  const article = this._items().find((a) => a.id === id);
+  if (!article) return;
+  this.http.delete<void>(`${API}/${id}`).subscribe({
+    next: () => {
+      this._items.update((liste) => liste.filter((a) => a.id !== id));
+      this.notifications.afficher({
+        texte: `« ${article.nom} » supprimé.`,
+        action: { libelle: 'Annuler', executer: () => this.restaurer([article]) },
+      });
+    },
+    error: (e) => this.signaler("L'article n'a pas été supprimé.", e),
+  });
+}
 
   viderPanier() {
-    this.dansLePanier().forEach((a) => this.supprimer(a.id));
+    const panier = this.dansLePanier();
+    if (panier.length === 0) return;
+    forkJoin(panier.map((a) => this.http.delete<void>(`${API}/${a.id}`))).subscribe({
+      next: () => {
+        const supprimes = new Set(panier.map((a) => a.id));
+        this._items.update((liste) => liste.filter((a) => !supprimes.has(a.id)));
+        const texte =
+          panier.length > 1 ? `${panier.length} articles retirés du panier.` : '1 article retiré du panier.';
+        this.notifications.afficher({
+          texte,
+          action: { libelle: 'Annuler', executer: () => this.restaurer(panier) },
+        });
+      },
+      error: (e) => {
+        this.signaler("Le panier n'a pas été entièrement vidé.", e);
+        this.rafraichir();
+      },
+    });
   }
 
   private rafraichir() {
@@ -128,4 +153,15 @@ export class ListeCourses {
   private trier(articles: Article[]): Article[] {
     return [...articles].sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
   }
+
+  private restaurer(articles: Article[]) {
+  forkJoin(
+    articles.map(({ nom, quantite, achete, categorie }) =>
+      this.http.post<Article>(API, { nom, quantite, achete, categorie }),
+    ),
+  ).subscribe({
+    next: (recrees) => this._items.update((liste) => [...liste, ...recrees]),
+    error: (e) => this.signaler("La suppression n'a pas pu être annulée.", e),
+  });
+}
 }
