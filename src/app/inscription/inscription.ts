@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, input, OnInit } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -13,10 +13,19 @@ type Mode = 'creer' | 'rejoindre';
   templateUrl: './inscription.html',
   styleUrl: './inscription.css',
 })
-export class Inscription {
+export class Inscription implements OnInit {
+  readonly code = input<string>();
+
   private readonly auth = inject(Authentification);
   private readonly router = inject(Router);
   readonly motDePasseVisible = signal(false);
+
+  ngOnInit() {
+  const code = this.code();
+  if (code) {
+    this.formulaire.patchValue({ mode: 'rejoindre', codeInvitation: code.toUpperCase() });
+  }
+}
 
   readonly formulaire = inject(NonNullableFormBuilder).group({
     email: ['', [Validators.required, Validators.email]],

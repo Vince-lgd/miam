@@ -17,12 +17,18 @@
 
 .code {
   font-family: ui-monospace, monospace;
-  font-size: 1.6rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
+  font-size: 1.1rem;
+  letter-spacing: 0.15em;
 }
 
 .expiration {
   font-size: 0.9rem;
   color: var(--gris);
+}
+
+.boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
 }

@@ -1,19 +1,24 @@
 <section class="invitation">
   @if (invitation(); as inv) {
-    <p>Code à transmettre :</p>
-    <p class="code">{{ inv.code }}</p>
-    <p class="expiration">
-      Valable une seule fois, jusqu'au {{ inv.expireLe | date: 'd MMMM à HH:mm' }}.
-    </p>
-    <button type="button" class="bouton-secondaire" (click)="copier()">
-      {{ copie() ? 'Copié !' : 'Copier le code' }}
+  <p>Envoyez ce lien à la personne à inviter :</p>
+  <div class="boutons">
+    @if (partageDisponible) {
+    <button type="button" class="bouton" (click)="partager()">Partager le lien</button>
+    }
+    <button type="button" class="bouton-secondaire" (click)="copierLien()">
+      {{ copie() ? 'Lien copié !' : 'Copier le lien' }}
     </button>
+  </div>
+  <p class="expiration">
+    Ou donnez-lui ce code : <strong class="code">{{ inv.code }}</strong><br />
+    Valable une seule fois, jusqu'au {{ inv.expireLe | date: 'd MMMM à HH:mm' }}.
+  </p>
   } @else {
-    <p>Invitez quelqu'un à partager votre liste de courses.</p>
-    <button type="button" class="bouton" (click)="generer()">Générer un code</button>
+  <p>Invitez quelqu'un à partager votre liste de courses.</p>
+  <button type="button" class="bouton" (click)="generer()">Générer une invitation</button>
   }
 
   @if (erreur()) {
-    <p class="erreur" role="alert">{{ erreur() }}</p>
+  <p class="erreur" role="alert">{{ erreur() }}</p>
   }
 </section>
