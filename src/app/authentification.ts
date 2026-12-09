@@ -28,6 +28,10 @@ export class Authentification {
   readonly utilisateur = this._utilisateur.asReadonly();
   readonly connecte = computed(() => this._utilisateur() !== null);
 
+  oublierSession(): void {
+  this._utilisateur.set(null);
+}
+
   async chargerSession(): Promise<void> {
   try {
     await firstValueFrom(this.http.get('/api/auth/csrf'));
