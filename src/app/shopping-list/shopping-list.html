@@ -3,7 +3,8 @@
   @if (liste.items().length > 0) {
   <p class="compteur">
     {{ liste.aAcheter().length }} article{{ liste.aAcheter().length > 1 ? 's' : '' }} à acheter
-  </p> }
+  </p>
+  }
 </header>
 
 <div class="ajout">
@@ -14,7 +15,7 @@
     <option [value]="c.valeur">{{ c.libelle }}</option>
     }
   </select>
-  <button (click)="ajouter(champ.value, categorie.value); champ.value = ''">Ajouter</button>
+  <button type="button" (click)="ajouter(champ.value, categorie.value); champ.value = ''">Ajouter</button>
 </div>
 
 @switch (liste.etat()) {
@@ -24,13 +25,18 @@
 <p class="aide">Le serveur se réveille, cela peut prendre jusqu'à une minute.</p>
 }
 }
+
 @case ('erreur') {
 <p class="vide">Impossible de charger la liste.</p>
 <button type="button" class="bouton-secondaire" (click)="liste.charger()">Réessayer</button>
 }
+
 @case ('pret') {
 @if (liste.items().length === 0) {
 <p class="vide">Rien sur la liste pour l'instant. Ajoutez votre premier article.</p>
+@if (!invitation.ouvert()) {
+<app-panneau-invitation />
+}
 } @else {
 @for (groupe of groupes(); track groupe.valeur) {
 <h2 class="categorie">{{ groupe.libelle }}</h2>

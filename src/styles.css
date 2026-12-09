@@ -188,3 +188,10 @@ select {
   font-size: 0.9rem;
   color: var(--gris);
 }
+
+/* Sur téléphone, on réserve la place de la barre d'onglets en bas */
+@media (max-width: 40rem) {
+  body {
+    padding-bottom: 4rem;
+  }
+}

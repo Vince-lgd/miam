@@ -33,3 +33,9 @@
   border: 0;
   cursor: pointer;
 }
+
+@media (max-width: 40rem) {
+  .zone {
+    bottom: 4.5rem;
+  }
+}

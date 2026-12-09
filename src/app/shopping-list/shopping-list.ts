@@ -2,16 +2,18 @@ import { Component, inject, computed } from '@angular/core';
 import { ShoppingItem } from '../shopping-item/shopping-item';
 import { ListeCourses } from '../liste-courses';
 import { CATEGORIES } from '../article';
-
+import { PanneauInvitation } from '../panneau-invitation/panneau-invitation';
+import { AffichageInvitation } from '../affichage-invitation';
 
 @Component({
-  imports: [ShoppingItem],
+  imports: [ShoppingItem, PanneauInvitation],
   selector: 'app-shopping-list',
   styleUrl: './shopping-list.css',
   templateUrl: './shopping-list.html',
 })
 export class ShoppingList {
   protected readonly liste = inject(ListeCourses);
+  protected readonly invitation = inject(AffichageInvitation);
   protected readonly categories = CATEGORIES;
   protected readonly groupes = computed(() =>
     CATEGORIES.map((c) => ({

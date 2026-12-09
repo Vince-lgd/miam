@@ -2,19 +2,22 @@
 <header class="session">
   <span class="foyer">{{ auth.utilisateur()?.nomFoyer }}</span>
   <div class="actions">
-    <button type="button" class="bouton-lien" (click)="basculerInvitation()">Inviter</button>
+    <button type="button" class="bouton-lien" (click)="invitation.basculer()">Inviter</button>
     <button type="button" class="bouton-lien" (click)="seDeconnecter()">Déconnexion</button>
   </div>
 </header>
-@if (afficherInvitation()) {
-<app-panneau-invitation />
-}
+
+@if (invitation.ouvert()) {
+<div class="conteneur">
+  <app-panneau-invitation />
+</div>
 }
 
 <nav class="navigation">
   <a routerLink="/" routerLinkActive="actif" [routerLinkActiveOptions]="{ exact: true }">Liste</a>
   <a routerLink="/recettes" routerLinkActive="actif">Recettes</a>
 </nav>
+}
 
 <router-outlet />
 <app-toast />

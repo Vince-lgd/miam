@@ -1,8 +1,6 @@
 :host {
   display: block;
-  max-width: var(--largeur);
-  margin: 0.75rem auto 0;
-  padding: 0 1.25rem;
+  margin-top: 0.75rem;
 }
 
 .invitation {

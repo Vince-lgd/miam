@@ -15,7 +15,7 @@
 
 h1 {
   margin: 0;
-  font-size: 4rem;
+  font-size: 2.75rem;
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.04em;
@@ -116,4 +116,10 @@ h1 {
   font-size: 0.9rem;
   font-weight: 700;
   color: var(--feuille);
+}
+
+@media (min-width: 40rem) {
+  h1 {
+    font-size: 4rem;
+  }
 }

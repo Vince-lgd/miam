@@ -1,7 +1,7 @@
 .navigation {
   display: flex;
   gap: 1.5rem;
-  max-width: 32rem;
+  max-width: var(--largeur);
   margin: 0 auto;
   padding: 1rem 1.25rem 0;
 }
@@ -42,4 +42,39 @@
   display: flex;
   flex-shrink: 0;
   gap: 1rem;
+}
+
+.conteneur {
+  max-width: var(--largeur);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+@media (max-width: 40rem) {
+  .navigation {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 5;
+    gap: 0;
+    max-width: none;
+    padding: 0;
+    background: #fff;
+    border-top: 1px solid var(--trait);
+  }
+
+  .navigation a {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    min-height: 3.5rem;
+    padding: 0;
+    border-top: 3px solid transparent;
+    border-bottom: 0;
+  }
+
+  .navigation a.actif {
+    border-top-color: var(--tomate);
+  }
 }
