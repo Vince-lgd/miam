@@ -3,6 +3,11 @@ import { ShoppingList } from './shopping-list/shopping-list';
 import { idRecetteValideGuard } from './id-recette-valide-guard';
 
 export const routes: Routes = [
+  {
+    path: 'connexion',
+    loadComponent: () => import('./connexion/connexion').then((m) => m.Connexion),
+    title: 'Connexion',
+  },
   { path: '', component: ShoppingList, title: 'Liste de courses' },
   {
     path: 'recettes',

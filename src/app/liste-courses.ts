@@ -1,12 +1,14 @@
-import { Service, inject, signal, computed } from '@angular/core';
+import { Service, inject, signal, computed, effect } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Article, Categorie } from './article';
+import { Authentification } from './authentification';
 
-const API = 'http://localhost:8080/articles';
+const API = '/api/articles';
 
 @Service()
 export class ListeCourses {
   private readonly http = inject(HttpClient);
+  private readonly auth = inject(Authentification);
 
   private readonly _items = signal<Article[]>([]);
   readonly items = this._items.asReadonly();
@@ -15,7 +17,13 @@ export class ListeCourses {
   readonly dansLePanier = computed(() => this._items().filter((a) => a.achete));
 
   constructor() {
-    this.http.get<Article[]>(API).subscribe((articles) => this._items.set(articles));
+    effect(() => {
+      if (this.auth.utilisateur()) {
+        this.charger();
+      } else {
+        this._items.set([]);
+      }
+    });
   }
 
   ajouter(nom: string, categorie: Categorie = 'AUTRE') {
@@ -47,6 +55,10 @@ export class ListeCourses {
 
   viderPanier() {
     this.dansLePanier().forEach((a) => this.supprimer(a.id));
+  }
+
+  private charger() {
+    this.http.get<Article[]>(API).subscribe((articles) => this._items.set(articles));
   }
 
   private enregistrer(article: Article) {
