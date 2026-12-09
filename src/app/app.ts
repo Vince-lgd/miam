@@ -1,10 +1,11 @@
 import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive ,RouterOutlet } from '@angular/router';
 import { Authentification } from './authentification';
+import { PanneauInvitation } from './panneau-invitation/panneau-invitation';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, PanneauInvitation],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })

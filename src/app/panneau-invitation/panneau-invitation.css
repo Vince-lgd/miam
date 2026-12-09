@@ -1,0 +1,15 @@
+.invitation {
+  padding: 0.5rem 1rem;
+}
+.code {
+  font-family: monospace;
+  font-size: 1.3rem;
+  letter-spacing: 0.15em;
+}
+.expiration {
+  font-size: 0.9rem;
+  color: #555;
+}
+.erreur {
+  color: #b3261e;
+}

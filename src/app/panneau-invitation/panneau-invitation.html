@@ -1,0 +1,17 @@
+<section class="invitation">
+  @if (invitation(); as inv) {
+    <p>Code à transmettre : <strong class="code">{{ inv.code }}</strong></p>
+    <p class="expiration">
+      Valable une seule fois, jusqu'au {{ inv.expireLe | date: 'd MMMM à HH:mm' }}.
+    </p>
+    <button type="button" (click)="copier()">
+      {{ copie() ? 'Copié !' : 'Copier le code' }}
+    </button>
+  } @else {
+    <button type="button" (click)="generer()">Inviter quelqu'un dans mon foyer</button>
+  }
+
+  @if (erreur()) {
+    <p class="erreur" role="alert">{{ erreur() }}</p>
+  }
+</section>
