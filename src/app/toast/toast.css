@@ -1,0 +1,35 @@
+.zone {
+  position: fixed;
+  right: 0;
+  bottom: 1rem;
+  left: 0;
+  z-index: 10;
+  padding: 0 1rem;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: var(--largeur);
+  margin: 0 auto;
+  padding: 0.85rem 1rem;
+  color: #fff;
+  background: var(--encre);
+  border-radius: var(--rayon);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.2);
+  pointer-events: auto;
+}
+
+.toast button {
+  flex-shrink: 0;
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+  font-weight: 700;
+  color: #ffc9c2;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}

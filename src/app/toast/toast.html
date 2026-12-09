@@ -1,0 +1,10 @@
+<div class="zone" aria-live="polite">
+  @if (notifications.courante(); as notification) {
+  <div class="toast">
+    <span>{{ notification.texte }}</span>
+    @if (notification.action; as action) {
+    <button type="button" (click)="executer(action)">{{ action.libelle }}</button>
+    }
+  </div>
+  }
+</div>

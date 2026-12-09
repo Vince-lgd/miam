@@ -1,56 +1,63 @@
 <header class="entete">
-    <h1>miam</h1>
-    @if (liste.items().length > 0) {
-    <p class="compteur">
-      {{ liste.aAcheter().length }} article{{ liste.aAcheter().length > 1 ? 's' : '' }} à acheter
-    </p>    }
+  <h1>miam</h1>
+  @if (liste.items().length > 0) {
+  <p class="compteur">
+    {{ liste.aAcheter().length }} article{{ liste.aAcheter().length > 1 ? 's' : '' }} à acheter
+  </p> }
 </header>
 
 <div class="ajout">
-  <input
-    #champ
-    placeholder="Ajouter un article"
-    (keyup.enter)="ajouter(champ.value, categorie.value); champ.value = ''"
-  />
+  <input #champ placeholder="Ajouter un article"
+    (keyup.enter)="ajouter(champ.value, categorie.value); champ.value = ''" />
   <select #categorie aria-label="Catégorie">
     @for (c of categories; track c.valeur) {
-      <option [value]="c.valeur">{{ c.libelle }}</option>
+    <option [value]="c.valeur">{{ c.libelle }}</option>
     }
   </select>
   <button (click)="ajouter(champ.value, categorie.value); champ.value = ''">Ajouter</button>
 </div>
 
+@switch (liste.etat()) {
+@case ('chargement') {
+<p class="vide">Chargement de la liste…</p>
+@if (liste.serveurLent()) {
+<p class="aide">Le serveur se réveille, cela peut prendre jusqu'à une minute.</p>
+}
+}
+@case ('erreur') {
+<p class="vide">Impossible de charger la liste.</p>
+<button type="button" class="bouton-secondaire" (click)="liste.charger()">Réessayer</button>
+}
+@case ('pret') {
 @if (liste.items().length === 0) {
 <p class="vide">Rien sur la liste pour l'instant. Ajoutez votre premier article.</p>
 } @else {
 @for (groupe of groupes(); track groupe.valeur) {
-  <h2 class="categorie">{{ groupe.libelle }}</h2>
-  <ul class="liste">
-    @for (item of groupe.articles; track item.id) {
-      <li>
-        <app-shopping-item
-          [article]="item"
-          (basculement)="liste.basculer($event)"
-          (suppression)="liste.supprimer($event)"
-          (changementQuantite)="liste.changerQuantite(item.id, $event)"
-        />
-      </li>
-    }
-  </ul>
+<h2 class="categorie">{{ groupe.libelle }}</h2>
+<ul class="liste">
+  @for (item of groupe.articles; track item.id) {
+  <li>
+    <app-shopping-item [article]="item" (basculement)="liste.basculer($event)" (suppression)="liste.supprimer($event)"
+      (changementQuantite)="liste.changerQuantite(item.id, $event)" />
+  </li>
+  }
+</ul>
 }
 
 @if (liste.dansLePanier().length > 0) {
 <div class="panier-entete">
-    <h2>Dans le panier</h2>
-    <button (click)="liste.viderPanier()">Vider le panier</button>
+  <h2>Dans le panier</h2>
+  <button type="button" (click)="liste.viderPanier()">Vider le panier</button>
 </div>
 <ul class="liste">
-    @for (item of liste.dansLePanier(); track item.id) {
-    <li>
-        <app-shopping-item [article]="item" (basculement)="liste.basculer($event)" (suppression)="liste.supprimer($event)"
-            (changementQuantite)="liste.changerQuantite(item.id, $event)" />
-    </li>
-    }
+  @for (item of liste.dansLePanier(); track item.id) {
+  <li>
+    <app-shopping-item [article]="item" (basculement)="liste.basculer($event)" (suppression)="liste.supprimer($event)"
+      (changementQuantite)="liste.changerQuantite(item.id, $event)" />
+  </li>
+  }
 </ul>
+}
+}
 }
 }

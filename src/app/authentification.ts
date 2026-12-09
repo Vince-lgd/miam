@@ -29,13 +29,13 @@ export class Authentification {
   readonly connecte = computed(() => this._utilisateur() !== null);
 
   async chargerSession(): Promise<void> {
+  try {
     await firstValueFrom(this.http.get('/api/auth/csrf'));
-    try {
-      this._utilisateur.set(await firstValueFrom(this.http.get<Utilisateur>('/api/auth/moi')));
-    } catch {
-      this._utilisateur.set(null);
-    }
+    this._utilisateur.set(await firstValueFrom(this.http.get<Utilisateur>('/api/auth/moi')));
+  } catch {
+    this._utilisateur.set(null);
   }
+}
 
   async connecter(email: string, motDePasse: string): Promise<void> {
     await firstValueFrom(this.http.post<void>('/api/auth/connexion', { email, motDePasse }));
