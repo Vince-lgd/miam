@@ -1,15 +1,28 @@
+:host {
+  display: block;
+  max-width: var(--largeur);
+  margin: 0.75rem auto 0;
+  padding: 0 1.25rem;
+}
+
 .invitation {
-  padding: 0.5rem 1rem;
+  padding: 1rem;
+  background: var(--fond-doux);
+  border-radius: var(--rayon);
 }
+
+.invitation p {
+  margin: 0 0 0.75rem;
+}
+
 .code {
-  font-family: monospace;
-  font-size: 1.3rem;
-  letter-spacing: 0.15em;
+  font-family: ui-monospace, monospace;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
 }
+
 .expiration {
   font-size: 0.9rem;
-  color: #555;
-}
-.erreur {
-  color: #b3261e;
+  color: var(--gris);
 }

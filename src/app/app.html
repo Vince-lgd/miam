@@ -1,9 +1,14 @@
 @if (auth.connecte()) {
   <header class="session">
-    <span>{{ auth.utilisateur()?.nomFoyer }}</span>
-    <button type="button" (click)="seDeconnecter()">Se déconnecter</button>
+    <span class="foyer">{{ auth.utilisateur()?.nomFoyer }}</span>
+    <div class="actions">
+      <button type="button" class="bouton-lien" (click)="basculerInvitation()">Inviter</button>
+      <button type="button" class="bouton-lien" (click)="seDeconnecter()">Déconnexion</button>
+    </div>
   </header>
-  <app-panneau-invitation />
+  @if (afficherInvitation()) {
+    <app-panneau-invitation />
+  }
 }
 
 <nav class="navigation">

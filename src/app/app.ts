@@ -15,7 +15,14 @@ export class App {
   protected readonly auth = inject(Authentification);
   private readonly router = inject(Router);
 
+  protected readonly afficherInvitation = signal(false);
+
+  basculerInvitation() {
+    this.afficherInvitation.update((visible) => !visible);
+  }
+
   async seDeconnecter() {
+    this.afficherInvitation.set(false);
     await this.auth.deconnecter();
     await this.router.navigateByUrl('/connexion');
   }

@@ -1,8 +1,9 @@
 <header class="entete">
     <h1>miam</h1>
     @if (liste.items().length > 0) {
-    <p class="compteur">{{ liste.aAcheter().length }} article à acheter{{ liste.aAcheter().length > 1 ? 's' : '' }}</p>
-    }
+    <p class="compteur">
+      {{ liste.aAcheter().length }} article{{ liste.aAcheter().length > 1 ? 's' : '' }} à acheter
+    </p>    }
 </header>
 
 <div class="ajout">
