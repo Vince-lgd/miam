@@ -10,6 +10,12 @@ export const routes: Routes = [
     canActivate: [visiteurGuard],
     title: 'Connexion',
   },
+  {
+  path: 'inscription',
+  loadComponent: () => import('./inscription/inscription').then((m) => m.Inscription),
+  canActivate: [visiteurGuard],
+  title: 'Créer un compte',
+  },
   { path: '', component: ShoppingList, canActivate: [connecteGuard], title: 'Liste de courses' },
   {
     path: 'recettes',
