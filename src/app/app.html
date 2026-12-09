@@ -1,3 +1,10 @@
+@if (auth.connecte()) {
+  <header class="session">
+    <span>{{ auth.utilisateur()?.nomFoyer }}</span>
+    <button type="button" (click)="seDeconnecter()">Se déconnecter</button>
+  </header>
+}
+
 <nav class="navigation">
   <a routerLink="/" routerLinkActive="actif" [routerLinkActiveOptions]="{ exact: true }">Liste</a>
   <a routerLink="/recettes" routerLinkActive="actif">Recettes</a>
