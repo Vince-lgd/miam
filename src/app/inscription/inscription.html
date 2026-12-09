@@ -7,19 +7,24 @@
       <input type="email" formControlName="email" autocomplete="email" />
     </label>
     @if (formulaire.controls.email.touched && formulaire.controls.email.invalid) {
-      <p class="champ-erreur">Saisissez une adresse e-mail valide.</p>
+    <p class="champ-erreur">Saisissez une adresse e-mail valide.</p>
     }
 
-    <label>
-      Mot de passe
-      <input type="password" formControlName="motDePasse" autocomplete="new-password" />
-    </label>
-    @if (formulaire.controls.motDePasse.touched && formulaire.controls.motDePasse.invalid) {
-      <p class="champ-erreur">
-        Au moins 12 caractères. Une petite phrase fonctionne très bien, par exemple
-        « courses du samedi matin ».
-      </p>
-    }
+    <div class="groupe">
+      <label for="mot-de-passe">Mot de passe</label>
+      <div class="saisie-mdp">
+        <input id="mot-de-passe" [type]="motDePasseVisible() ? 'text' : 'password'" formControlName="motDePasse"
+          autocomplete="new-password" aria-describedby="aide-mdp" />
+        <button type="button" class="bouton-lien" (click)="motDePasseVisible.update((v) => !v)"
+          [attr.aria-pressed]="motDePasseVisible()">
+          {{ motDePasseVisible() ? 'Masquer' : 'Afficher' }}
+        </button>
+      </div>
+      <p id="aide-mdp" class="aide">12 caractères minimum. Une petite phrase fonctionne très bien.</p>
+      @if (formulaire.controls.motDePasse.touched && formulaire.controls.motDePasse.invalid) {
+      <p class="champ-erreur">Le mot de passe doit contenir au moins 12 caractères.</p>
+      }
+    </div>
 
     <fieldset>
       <legend>Votre foyer</legend>
@@ -34,22 +39,22 @@
     </fieldset>
 
     @if (mode() === 'creer') {
-      <label>
-        Nom du foyer
-        <input type="text" formControlName="nomFoyer" placeholder="Ex. : Vincent et Mathilde" />
-      </label>
+    <label>
+      Nom du foyer
+      <input type="text" formControlName="nomFoyer" placeholder="Ex. : Vincent et Mathilde" />
+    </label>
     } @else {
-      <label>
-        Code d'invitation
-        <input type="text" formControlName="codeInvitation" autocapitalize="characters" maxlength="8" />
-      </label>
-      @if (formulaire.controls.codeInvitation.touched && formulaire.controls.codeInvitation.invalid) {
-        <p class="champ-erreur">Le code contient 8 caractères : des lettres et des chiffres.</p>
-      }
+    <label>
+      Code d'invitation
+      <input type="text" formControlName="codeInvitation" autocapitalize="characters" maxlength="8" />
+    </label>
+    @if (formulaire.controls.codeInvitation.touched && formulaire.controls.codeInvitation.invalid) {
+    <p class="champ-erreur">Le code contient 8 caractères : des lettres et des chiffres.</p>
+    }
     }
 
     @if (erreur()) {
-      <p class="erreur" role="alert">{{ erreur() }}</p>
+    <p class="erreur" role="alert">{{ erreur() }}</p>
     }
 
     <button type="submit" [disabled]="envoiEnCours()">

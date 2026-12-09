@@ -7,19 +7,26 @@
       <input type="email" formControlName="email" autocomplete="email" />
     </label>
     @if (formulaire.controls.email.touched && formulaire.controls.email.invalid) {
-      <p class="champ-erreur">Saisissez une adresse e-mail valide.</p>
+    <p class="champ-erreur">Saisissez une adresse e-mail valide.</p>
     }
 
-    <label>
-      Mot de passe
-      <input type="password" formControlName="motDePasse" autocomplete="current-password" />
-    </label>
-    @if (formulaire.controls.motDePasse.touched && formulaire.controls.motDePasse.invalid) {
+    <div class="groupe">
+      <label for="mot-de-passe">Mot de passe</label>
+      <div class="saisie-mdp">
+        <input id="mot-de-passe" [type]="motDePasseVisible() ? 'text' : 'password'" formControlName="motDePasse"
+          autocomplete="current-password" />
+        <button type="button" class="bouton-lien" (click)="motDePasseVisible.update((v) => !v)"
+          [attr.aria-pressed]="motDePasseVisible()">
+          {{ motDePasseVisible() ? 'Masquer' : 'Afficher' }}
+        </button>
+      </div>
+      @if (formulaire.controls.motDePasse.touched && formulaire.controls.motDePasse.invalid) {
       <p class="champ-erreur">Saisissez votre mot de passe.</p>
-    }
+      }
+    </div>
 
     @if (erreur()) {
-      <p class="erreur" role="alert">{{ erreur() }}</p>
+    <p class="erreur" role="alert">{{ erreur() }}</p>
     }
 
     <button type="submit" [disabled]="envoiEnCours()">

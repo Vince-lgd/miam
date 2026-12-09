@@ -13,6 +13,7 @@ import { messageErreur } from '../erreurs';
 export class Connexion {
   private readonly auth = inject(Authentification);
   private readonly router = inject(Router);
+  readonly motDePasseVisible = signal(false);
 
   readonly formulaire = inject(NonNullableFormBuilder).group({
     email: ['', [Validators.required, Validators.email]],

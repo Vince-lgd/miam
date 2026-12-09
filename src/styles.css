@@ -10,8 +10,9 @@
 :root {
   --encre: #24463a;     /* vert chou : texte principal */
   --tomate: #e5483b;    /* accent : titre, liens */
+  --tomate-texte: #c43a2e;  /* tomate foncé, pour les petits textes et liens */
   --feuille: #3e7d4f;   /* cases cochées, focus */
-  --gris: #7d877f;      /* texte secondaire */
+  --gris: #5e6b62;      /* texte secondaire */
   --trait: #e4e7e2;     /* séparateurs */
   --fond-doux: #f6f5f0; /* encadrés */
   --erreur: #b3261e;    /* messages d'erreur */
@@ -72,7 +73,7 @@ select {
 .bouton-lien {
   padding: 0;
   font-weight: 600;
-  color: var(--tomate);
+  color: var(--tomate-texte);
   background: none;
   border: 0;
   cursor: pointer;
@@ -157,5 +158,33 @@ select {
 }
 .auth a {
   font-weight: 600;
-  color: var(--tomate);
+  color: var(--tomate-texte);
+}
+
+/* ---------- Champ mot de passe avec bouton « Afficher » ---------- */
+.auth .groupe {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.saisie-mdp {
+  position: relative;
+  display: flex;
+}
+.saisie-mdp input {
+  flex: 1;
+  min-width: 0;
+  padding-right: 5.5rem !important;
+}
+.saisie-mdp button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  padding: 0 1rem;
+}
+.aide {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--gris);
 }
