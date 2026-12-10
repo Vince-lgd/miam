@@ -8,9 +8,9 @@
 </header>
 
 <div class="ajout">
-  <input #champ placeholder="Ajouter un article"
-    (keyup.enter)="ajouter(champ.value, categorie.value); champ.value = ''" />
-  <select #categorie aria-label="Catégorie">
+  <input #champ id="nouvel-article" name="nouvelArticle" placeholder="Ajouter un article" aria-label="Nouvel article"
+    autocomplete="off" (keyup.enter)="ajouter(champ.value, categorie.value); champ.value = ''" />
+  <select #categorie id="categorie" name="categorie" aria-label="Catégorie">
     @for (c of categories; track c.valeur) {
     <option [value]="c.valeur">{{ c.libelle }}</option>
     }

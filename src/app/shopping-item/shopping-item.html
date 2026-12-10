@@ -1,26 +1,15 @@
 <label>
-  <input type="checkbox" [checked]="article().achete" (change)="basculement.emit(article().id)" />
-  <span [class.achete]="article().achete">{{ article().nom }}</span>
+  <input type="checkbox" [id]="'article-' + article().id" name="achete" [checked]="article().achete"
+    (change)="basculement.emit(article().id)" /> <span [class.achete]="article().achete">{{ article().nom }}</span>
 </label>
 
 <div class="quantite">
-  <button
-    type="button"
-    (click)="changementQuantite.emit(article().quantite - 1)"
-    [disabled]="article().quantite <= 1"
-    [attr.aria-label]="'Diminuer la quantité de ' + article().nom"
-  >−</button>
+  <button type="button" (click)="changementQuantite.emit(article().quantite - 1)" [disabled]="article().quantite <= 1"
+    [attr.aria-label]="'Diminuer la quantité de ' + article().nom">−</button>
   <span>{{ article().quantite }}</span>
-  <button
-    type="button"
-    (click)="changementQuantite.emit(article().quantite + 1)"
-    [attr.aria-label]="'Augmenter la quantité de ' + article().nom"
-  >+</button>
+  <button type="button" (click)="changementQuantite.emit(article().quantite + 1)"
+    [attr.aria-label]="'Augmenter la quantité de ' + article().nom">+</button>
 </div>
 
-<button
-  type="button"
-  class="supprimer"
-  (click)="suppression.emit(article().id)"
-  [attr.aria-label]="'Supprimer ' + article().nom"
->✕</button>
+<button type="button" class="supprimer" (click)="suppression.emit(article().id)"
+  [attr.aria-label]="'Supprimer ' + article().nom">✕</button>

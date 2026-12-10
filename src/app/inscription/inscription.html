@@ -4,7 +4,7 @@
   <form [formGroup]="formulaire" (ngSubmit)="sInscrire()">
     <label>
       E-mail
-      <input type="email" formControlName="email" autocomplete="email" />
+      <input id="email" name="email" type="email" formControlName="email" autocomplete="email" />
     </label>
     @if (formulaire.controls.email.touched && formulaire.controls.email.invalid) {
     <p class="champ-erreur">Saisissez une adresse e-mail valide.</p>
@@ -13,8 +13,8 @@
     <div class="groupe">
       <label for="mot-de-passe">Mot de passe</label>
       <div class="saisie-mdp">
-        <input id="mot-de-passe" [type]="motDePasseVisible() ? 'text' : 'password'" formControlName="motDePasse"
-          autocomplete="new-password" aria-describedby="aide-mdp" />
+        <input id="mot-de-passe" name="motDePasse" [type]="motDePasseVisible() ? 'text' : 'password'"
+          formControlName="motDePasse" autocomplete="new-password" aria-describedby="aide-mdp" />
         <button type="button" class="bouton-lien" (click)="motDePasseVisible.update((v) => !v)"
           [attr.aria-pressed]="motDePasseVisible()">
           {{ motDePasseVisible() ? 'Masquer' : 'Afficher' }}
@@ -29,11 +29,11 @@
     <fieldset>
       <legend>Votre foyer</legend>
       <label class="choix">
-        <input type="radio" formControlName="mode" value="creer" />
+        <input type="radio" name="mode" formControlName="mode" value="creer" />
         Créer un nouveau foyer
       </label>
       <label class="choix">
-        <input type="radio" formControlName="mode" value="rejoindre" />
+        <input type="radio" name="mode" formControlName="mode" value="rejoindre" />
         Rejoindre un foyer avec un code
       </label>
     </fieldset>
@@ -41,12 +41,14 @@
     @if (mode() === 'creer') {
     <label>
       Nom du foyer
-      <input type="text" formControlName="nomFoyer" placeholder="Ex. : Vincent et Mathilde" />
+      <input id="nom-foyer" name="nomFoyer" type="text" formControlName="nomFoyer"
+        placeholder="Ex. : Vincent et Mathilde" />
     </label>
     } @else {
     <label>
       Code d'invitation
-      <input type="text" formControlName="codeInvitation" autocapitalize="characters" maxlength="8" />
+      <input id="code-invitation" name="codeInvitation" type="text" formControlName="codeInvitation"
+        autocapitalize="characters" maxlength="8" />
     </label>
     @if (formulaire.controls.codeInvitation.touched && formulaire.controls.codeInvitation.invalid) {
     <p class="champ-erreur">Le code contient 8 caractères : des lettres et des chiffres.</p>
