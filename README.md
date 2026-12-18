@@ -1,5 +1,7 @@
 # miam
 
+![CI](https://github.com/Vince-lgd/miam/actions/workflows/ci.yml/badge.svg)
+
 Application de liste de courses partagée par foyer, installable sur téléphone (PWA). Chaque membre d'un foyer voit et modifie la même liste, depuis son propre appareil.
 
 **Démo en ligne : [miam-courses.vercel.app](https://miam-courses.vercel.app)** (créez un compte pour tester : vous aurez votre propre foyer)
